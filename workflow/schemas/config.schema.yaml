@@ -268,8 +268,10 @@ properties:
         description: >
           Optional path to a VEP-annotated VCF file with somatic small variants
           that will be shown as markers in the chromosome view, with gene,
-          protein change and allele frequency on hover. The path supports the
-          `sample` and `type` wildcards.
+          protein change and allele frequency on hover. By default only
+          variants in genes from the `annotations` BED files are shown; an
+          "All genes" checkbox shows the rest. The path supports the `sample`
+          and `type` wildcards.
       somatic_min_af:
         type: number
         default: 0.05
