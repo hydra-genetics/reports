@@ -213,8 +213,8 @@ if (!cnvData[0].somatic_variants) {
   d3.select(".somatic-variant-controls").classed("hidden", true);
 }
 
-// Without a cancer gene list all variants are shown, so "All genes" has no effect.
-if (cnvData[0].has_cancer_gene_list === false) {
+// Without highlighted genes all variants are shown, so "All genes" has no effect.
+if (cnvData[0].has_highlighted_genes === false) {
   d3.select(".somatic-variant-sub-control").classed("hidden", true);
 }
 
