@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.5.1](https://github.com/hydra-genetics/reports/compare/v2.5.0...v2.5.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* filter somatic variants on highlighted annotation genes instead … ([b3b5244](https://github.com/hydra-genetics/reports/commit/b3b524445ca821d4e14d7a6518259dabd41569e9))
+* filter somatic variants on highlighted annotation genes instead of cancer gene list ([1da0e50](https://github.com/hydra-genetics/reports/commit/1da0e5037387fc58475684af6ef520e814295a0b))
+
 ## [2.5.0](https://github.com/hydra-genetics/reports/compare/v2.4.4...v2.5.0) (2026-11-27)
 
 
