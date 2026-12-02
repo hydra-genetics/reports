@@ -1859,7 +1859,7 @@ class ChromosomePlot extends EventTarget {
     let variants = [];
     if (this.#showSomaticVariants && this.#data.somatic_variants) {
       variants = this.#data.somatic_variants.filter(
-        (d) => this.#somaticVariantsAllGenes || d.cancer_gene || this.#data.has_cancer_gene_list === false
+        (d) => this.#somaticVariantsAllGenes || d.highlighted_gene || this.#data.has_highlighted_genes === false
       );
     }
 

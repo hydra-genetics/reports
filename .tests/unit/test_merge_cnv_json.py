@@ -966,7 +966,7 @@ class TestGetSomaticVariants(unittest.TestCase):
             ("chr17", 7578000, "G", "A", 0.03, "A|missense_variant|TP53|NM_000546.6:c.700C>T|NP_000537.3:p.Arg233Cys|YES"),
             # Synonymous only, left out by default.
             ("chr7", 55249071, "C", "T", 0.30, "T|synonymous_variant|EGFR|NM_005228.5:c.2361G>A|NP_005219.2:p.Gln787%3D|YES"),
-            # Splice variant without a protein change, falls back to HGVSc. Not a cancer gene.
+            # Splice variant without a protein change, falls back to HGVSc. Not a highlighted gene.
             ("chr7", 55250000, "G", "A", 0.10, "A|splice_region_variant&intron_variant|GENEX|NM_9.1:c.10+3G>A||YES"),
             # Non-coding only, left out by the default list.
             ("chr7", 55260000, "C", "T", 0.25, "T|intron_variant|EGFR|NM_005228.5:c.2500+50C>T||YES"),
@@ -988,7 +988,7 @@ class TestGetSomaticVariants(unittest.TestCase):
         with tempfile.NamedTemporaryFile(mode="w", suffix=".vcf", delete=False) as f:
             f.write("\n".join(lines) + "\n")
             self.vcf_path = f.name
-        self.cancer_genes = {"TP53": {"color": "#f00", "role": "TSG"}, "EGFR": {"color": "#0f0", "role": "OG"}}
+        self.highlighted_genes = {"TP53", "EGFR"}
 
     def tearDown(self):
         os.remove(self.vcf_path)
@@ -996,17 +996,17 @@ class TestGetSomaticVariants(unittest.TestCase):
     def test_default_filters(self):
         variants = get_somatic_variants(
             self.vcf_path, skip=["chrM"], exclude_consequences=DEFAULT_SOMATIC_EXCLUDE_CONSEQUENCES,
-            cancer_genes=self.cancer_genes
+            highlighted_genes=self.highlighted_genes
         )
         for v in variants:
             v["af"] = round(v["af"], 3)
         assert variants == [
-            dict(chromosome="chr17", pos=7577120, gene="TP53", change="p.Arg273His", af=0.42, cancer_gene=True),
-            dict(chromosome="chr7", pos=55250000, gene="GENEX", change="c.10+3G>A", af=0.1, cancer_gene=False),
+            dict(chromosome="chr17", pos=7577120, gene="TP53", change="p.Arg273His", af=0.42, highlighted_gene=True),
+            dict(chromosome="chr7", pos=55250000, gene="GENEX", change="c.10+3G>A", af=0.1, highlighted_gene=False),
         ]
 
     def test_min_af_and_no_consequence_filter(self):
-        variants = get_somatic_variants(self.vcf_path, skip=["chrM"], min_af=0.02, cancer_genes=self.cancer_genes)
+        variants = get_somatic_variants(self.vcf_path, skip=["chrM"], min_af=0.02, highlighted_genes=self.highlighted_genes)
         by_pos = {v["pos"]: v for v in variants}
         assert 7578000 in by_pos
         assert by_pos[55249071]["change"] == "p.Gln787="
@@ -1015,7 +1015,7 @@ class TestGetSomaticVariants(unittest.TestCase):
 
     def test_merge_cnv_dicts_adds_somatic_variants(self):
         chromosomes = [("chr7", 1000), ("chr17", 1000)]
-        variants = get_somatic_variants(self.vcf_path, skip=["chrM"], cancer_genes=self.cancer_genes)
+        variants = get_somatic_variants(self.vcf_path, skip=["chrM"], highlighted_genes=self.highlighted_genes)
 
         with_variants = merge_cnv_dicts([], [], [], [], chromosomes, [], [], somatic_variants=variants)
         by_chrom = {d["chromosome"]: d for d in with_variants}
@@ -1026,14 +1026,13 @@ class TestGetSomaticVariants(unittest.TestCase):
         without_variants = merge_cnv_dicts([], [], [], [], chromosomes, [], [])
         assert all("somatic_variants" not in d for d in without_variants)
 
-    def test_merge_cnv_dicts_flags_missing_cancer_gene_list(self):
+    def test_merge_cnv_dicts_flags_missing_highlighted_genes(self):
         chromosomes = [("chr7", 1000), ("chr17", 1000)]
-        with_list = merge_cnv_dicts(
-            [], [], [], [], chromosomes, [], [], cancer_genes=self.cancer_genes, somatic_variants=[]
-        )
-        without_list = merge_cnv_dicts([], [], [], [], chromosomes, [], [], somatic_variants=[])
-        assert with_list[0]["has_cancer_gene_list"] is True
-        assert without_list[0]["has_cancer_gene_list"] is False
+        annotations = [[("chr17", 7570000, 7590000, "TP53")]]
+        with_genes = merge_cnv_dicts([], [], annotations, [], chromosomes, [], [], somatic_variants=[])
+        without_genes = merge_cnv_dicts([], [], [], [], chromosomes, [], [], somatic_variants=[])
+        assert with_genes[0]["has_highlighted_genes"] is True
+        assert without_genes[0]["has_highlighted_genes"] is False
 
 
 def write_vcf(lines):

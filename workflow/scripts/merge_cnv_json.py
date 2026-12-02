@@ -416,20 +416,20 @@ def short_hgvs(hgvs: str) -> str:
 
 
 def get_somatic_variants(
-    vcf_filename, skip=None, min_af=0.05, exclude_consequences=None, cancer_genes=None, sample_name=None
+    vcf_filename, skip=None, min_af=0.05, exclude_consequences=None, highlighted_genes=None, sample_name=None
 ) -> List[dict]:
     """
     Read VEP-annotated small variants to show as markers in the chromosome
     plot, one per ALT allele. Variants with an allele frequency below min_af,
     and variants where every consequence is in exclude_consequences, are left
-    out. Each variant is flagged with whether its gene is in the cancer gene
-    list. The allele frequency is read from the sample named sample_name, or
+    out. Each variant is flagged with whether its gene is one of the
+    highlighted genes from the annotation BED files. The allele frequency is read from the sample named sample_name, or
     from the only sample in a single-sample VCF, with INFO/AF as fallback.
     ALT alleles without a matching CSQ annotation are left out.
     """
     skip = skip or []
     exclude_consequences = set(exclude_consequences or [])
-    cancer_genes = cancer_genes or {}
+    highlighted_genes = highlighted_genes or set()
     vcf = pysam.VariantFile(str(vcf_filename))
     csq_fields = get_csq_fields(vcf)
     samples = list(vcf.header.samples)
@@ -487,7 +487,7 @@ def get_somatic_variants(
                     gene=gene,
                     change=short_hgvs(csq.get("HGVSp", "")) or short_hgvs(csq.get("HGVSc", "")),
                     af=float(af),
-                    cancer_gene=gene in cancer_genes,
+                    highlighted_gene=gene in highlighted_genes,
                 )
             )
 
@@ -905,7 +905,7 @@ def merge_cnv_dicts(
         if table_filter_config:
             cnvs[first_chrom]["table_filter_config"] = table_filter_config
         if somatic_variants is not None:
-            cnvs[first_chrom]["has_cancer_gene_list"] = bool(cancer_genes)
+            cnvs[first_chrom]["has_highlighted_genes"] = any(len(a) > 0 for a in annotations)
 
         # Collect binning info from all callers
         binned_callers = [d["caller"] for d in dicts if d.get("is_binned")]
@@ -1011,8 +1011,9 @@ def main():
 
     somatic_variants = None
     if somatic_vcf is not None:
+        highlighted_genes = {item[3] for a in annotations for item in a}
         somatic_variants = get_somatic_variants(
-            somatic_vcf, skip_chromosomes, somatic_min_af, somatic_exclude_consequences, cancer_genes,
+            somatic_vcf, skip_chromosomes, somatic_min_af, somatic_exclude_consequences, highlighted_genes,
             f"{snakemake.wildcards.sample}_{snakemake.wildcards.type}",
         )
 
