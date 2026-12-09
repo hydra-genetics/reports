@@ -140,33 +140,35 @@
         {% endif %}
       </section>
     </dialog>
-    <header>
-      <h1>CNV report</h1>
-      <p class="metadata-line">
-        Sample: {{ metadata.sample }} | Date: <time>{{ metadata.date }}</time> | Tumor cell content: {{ metadata.tc if
-        metadata.tc is not none else "N/A" }} ({{ metadata.tc_method }})
-      </p>
-      {% if metadata.purity_ploidy %}
-      <p class="metadata-line">
-        {% for label, value in metadata.purity_ploidy %}{{ label }}: {{ value }}{% if not loop.last %} | {% endif %}{% endfor %}
-      </p>
-      {% endif %}
-      <!-- x-release-please-start-version -->
-      <p class="fix-right">
-        <small>
-          <!-- Keep one version per line: release-please only updates the first version on a line -->
-          <a href="https://github.com/hydra-genetics/reports/tree/v2.2.4">
-            hydra-genetics/reports v2.2.4
-          </a>
-        </small>
-        <br />
-        <a href="#" onclick="showHelp();" class="no-print help-link"><i class="bi bi-question-circle-fill"></i> Help</a>
-      </p>
-      <!-- x-release-please-end-version -->
-    </header>
-
     <div class="app-container {{ 'full-width-plots' if metadata.wide_plot_width }}">
       <div class="plot-container">
+        <header class="report-header">
+          <div class="header-text">
+            <h1>CNV report</h1>
+            <p class="metadata-line">
+              Sample: {{ metadata.sample }} | Date: <time>{{ metadata.date }}</time> | Tumor cell content: {{ metadata.tc if
+              metadata.tc is not none else "N/A" }} ({{ metadata.tc_method }})
+            </p>
+            {% if metadata.purity_ploidy %}
+            <p class="metadata-line">
+              {% for label, value in metadata.purity_ploidy %}{{ label }}: {{ value }}{% if not loop.last %} | {% endif %}{% endfor %}
+            </p>
+            {% endif %}
+          </div>
+          <!-- x-release-please-start-version -->
+          <p class="fix-right">
+            <small>
+              <!-- Keep one version per line: release-please only updates the first version on a line -->
+              <a href="https://github.com/hydra-genetics/reports/tree/v2.2.4">
+                hydra-genetics/reports v2.2.4
+              </a>
+            </small>
+            <br />
+            <a href="#" onclick="showHelp();" class="no-print help-link"><i class="bi bi-question-circle-fill"></i> Help</a>
+          </p>
+          <!-- x-release-please-end-version -->
+        </header>
+
         <section class="genome-view plot-section">
           <h2>
             Genome view
@@ -187,8 +189,8 @@
           <p class="no-print">
             Click and drag or use the scroll wheel to zoom along x-axis. Click the plot to reset zoom.
           </p>
-          <div class="no-print controls-grid">
-            <div class="control-column">
+          <div class="controls-grid">
+            <div class="no-print control-column">
               <div class="control-group">
                 <label for="gene-search">Search gene: </label>
                 <input type="text" id="gene-search" list="gene-list" placeholder="Gene name" />
@@ -240,7 +242,7 @@
               </div>
             </div>
 
-            <div class="control-column">
+            <div class="no-print control-column">
               <div class="control-group">
                 <input type="checkbox" id="simulate-purity"
                   {% if metadata.default_simulate_purity %}checked{% endif %} />
@@ -275,7 +277,34 @@
             </div>
 
             <div class="control-column">
-              <fieldset id="dataset-picker">
+              {% if summary | length > 0 %}
+              <fieldset id="sample-summary">
+                <legend>Sample summary</legend>
+                <table>
+                  {% for section in summary %}
+                  <tbody class="summary-section">
+                    {% if section.name %}
+                    <tr class="summary-heading">
+                      <th colspan="4">{{ section.name }}</th>
+                    </tr>
+                    {% endif %}
+                    {% for item in section.entries %}
+                    <tr class="summary-item">
+                      <th>{{ item.name }}</th>
+                      <td>{{ item.value }}</td>
+                      <td>{{ item.class_label if item.class_label is not none }}</td>
+                      <td class="no-print">
+                        <input type="checkbox" class="summary-print-toggle" checked
+                          title="Include in printout" aria-label="Include {{ item.name }} in printout" />
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                  {% endfor %}
+                </table>
+              </fieldset>
+              {% endif %}
+              <fieldset id="dataset-picker" class="no-print">
                 <legend>CNV dataset</legend>
               </fieldset>
             </div>

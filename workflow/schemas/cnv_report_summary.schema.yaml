@@ -1,0 +1,91 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+description: >
+  One value shown in the summary box of the CNV HTML report. The file set with
+  `summary_config` under `cnv_html_report` is a list of these items, each
+  reading one value from a per-sample file.
+type: object
+properties:
+  name:
+    type: string
+    description: Label shown for the value.
+  section:
+    type: string
+    description: >
+      Heading the value is grouped under, e.g. "Biomarkers" or "QC". Items
+      with the same section are shown together, in order of first appearance.
+  file:
+    type: string
+    description: >
+      Path to the file the value is read from. `{sample}` and `{type}` are
+      replaced with the sample's wildcards. The file becomes an input of
+      `cnv_html_report`.
+  format:
+    type: string
+    enum:
+      - key_value
+      - tsv
+      - csv
+      - picard
+    description: >
+      How the file is read. `key_value`: the rest of the first line starting
+      with `key`. `tsv`/`csv`: column `column` of the first data row of a
+      tab- or comma-separated file with a header. `picard`: column `column`
+      of the first metrics row of a Picard metrics file, skipping lines
+      starting with `#`.
+  key:
+    type: string
+    description: Line prefix to look for, required for format `key_value`.
+  column:
+    type: string
+    description: Column to read, required for formats `tsv`, `csv` and `picard`.
+  scale:
+    type: number
+    description: >
+      Number to multiply a numeric value by before it is shown and
+      classified, e.g. 100 to show a fraction as a percentage.
+    default: 1
+  decimals:
+    type: integer
+    minimum: 0
+    description: Number of decimals a numeric value is shown with.
+  unit:
+    type: string
+    description: Text appended to a numeric value, e.g. "%" or "x".
+  classes:
+    type: array
+    description: >
+      Classification of a numeric value, after scaling. The first class
+      whose `below` is greater than the value is used, so the lower bound of
+      each class is inclusive. A class without `below` matches every value
+      and should come last.
+    items:
+      type: object
+      properties:
+        below:
+          type: number
+        label:
+          type: string
+      required:
+        - label
+required:
+  - name
+  - file
+  - format
+allOf:
+  - if:
+      properties:
+        format:
+          const: key_value
+    then:
+      required:
+        - key
+  - if:
+      properties:
+        format:
+          enum:
+            - tsv
+            - csv
+            - picard
+    then:
+      required:
+        - column

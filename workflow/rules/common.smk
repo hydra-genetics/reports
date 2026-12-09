@@ -283,6 +283,7 @@ def get_purity_ploidy(wildcards):
         "tc_ichorcna": tc_ichorcna,
         "ploidy_purecn": get_ploidy(wildcards),
         "ploidy_ichorcna": ploidy_ichorcna,
+        "sex_purecn": get_purecn_sex(wildcards),
     }
 
 
@@ -318,3 +319,36 @@ def get_ploidy(wildcards):
             return float(row["Ploidy"])
         except (StopIteration, ValueError, KeyError, TypeError):
             return None
+
+
+def get_purecn_sex(wildcards):
+    purecn_file = f"cnv_sv/purecn/{wildcards.sample}_{wildcards.type}.csv"
+    if not os.path.exists(purecn_file):
+        return None
+    with open(purecn_file) as f:
+        reader = csv.DictReader(f)
+        try:
+            sex = next(reader)["Sex"].strip()
+        except (StopIteration, KeyError, AttributeError):
+            return None
+    return None if sex in ["", "NA"] else sex
+
+
+def load_cnv_report_summary():
+    summary_config = config.get("cnv_html_report", {}).get("summary_config", "")
+    if not summary_config:
+        return []
+    with open(summary_config) as f:
+        summary = yaml.safe_load(f) or []
+    if not isinstance(summary, list):
+        raise ValueError(f"{summary_config} must be a list of summary values")
+    for item in summary:
+        validate(item, schema="../schemas/cnv_report_summary.schema.yaml")
+    return summary
+
+
+cnv_report_summary = load_cnv_report_summary()
+
+
+def get_cnv_report_summary_files(wildcards):
+    return [item["file"].format(sample=wildcards.sample, type=wildcards.type) for item in cnv_report_summary]
