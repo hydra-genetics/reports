@@ -114,6 +114,73 @@ extra_tables:
 
 `name` is the name of the table, and will be used as a section heading. `description` is a description of the table and will be displayed as a single paragraph, and `path` is the path to the tsv file from which the table should be created. If the table file is completely empty, the execution will fail with an error. If the table is empty, but it contains a header, the table will be presented. It will however have a message clarifying that there is no data in the table, and that this is how it is meant to be. Wildcards are allowed in `path`, as long as the same wildcards are present in the output file name. By default these wildcards are `sample`, `type` and `tc_method`.
 
+### Sample summary
+
+A summary box with values such as biomarkers and QC metrics can be shown above the CNV dataset picker by setting
+`summary_config` under [`cnv_html_report`](/softwares/#configuration) to the path of a YAML file. The file is a list of
+values, each read from a per-sample file:
+
+```yaml
+- section: Biomarkers
+  name: TMB
+  file: biomarker/tmb/{sample}_{type}.TMB.txt
+  format: key_value
+  key: "TMB:"
+  decimals: 1
+  classes:
+    - {below: 10, label: Low}
+    - {label: High}
+- section: Biomarkers
+  name: MSI
+  file: biomarker/msisensor_pro/{sample}_{type}
+  format: tsv
+  column: "%"
+  decimals: 1
+  unit: "%"
+  classes:
+    - {below: 2.5, label: MSS}
+    - {below: 6, label: Grey zone}
+    - {label: MSI}
+- section: QC
+  name: Median coverage
+  file: qc/picard_collect_hs_metrics/{sample}_{type}.HsMetrics.txt
+  format: picard
+  column: MEDIAN_TARGET_COVERAGE
+  decimals: 0
+  unit: "x"
+- section: QC
+  name: Contamination
+  file: qc/gatk_calculate_contamination/{sample}_{type}.contamination.table
+  format: tsv
+  column: contamination
+  scale: 100
+  decimals: 1
+  unit: "%"
+```
+
+- `name` is the label of the value, and `section` the heading it is grouped under. Sections are shown in the order
+  they first appear.
+- `file` is the file the value is read from, with `{sample}` and `{type}` replaced by the sample's wildcards. Every
+  file is an input of `cnv_html_report`, so the report waits for it to be produced.
+- `format` says how the file is read:
+    - `key_value`: the rest of the first line that starts with `key`, e.g. `TMB:\t12.3`.
+    - `tsv` or `csv`: column `column` of the first data row of a tab- or comma-separated file with a header row.
+    - `picard`: column `column` of the first metrics row of a Picard metrics file. Lines starting with `#` are skipped.
+- `scale` multiplies a numeric value, e.g. `100` to show a fraction as a percentage. `decimals` sets the number of
+  decimals and `unit` is appended to the value.
+- `classes` label a numeric value after scaling. The first class whose `below` is greater than the value is used, so
+  the lower bound of each class is inclusive: with the TMB classes above, 10 is High. A class without `below` matches
+  every remaining value and should come last.
+
+Values that are not numbers, such as `NA`, are shown as they are, without a class. The format of the file is checked
+against `workflow/schemas/cnv_report_summary.schema.yaml`.
+
+On screens 1600 px and wider, the box and the dataset picker form a column of their own next to the report header, so
+the chromosome view starts right under the header text.
+
+Each value has a checkbox that decides whether it is included when the report is printed. Unchecked values are greyed
+out in the report, and a section, or the whole box, is left out of the printout when none of its values are included.
+
 ### Cytobands
 
 Cytobands can be represented in the chromosome plot. For these to be included, `cytobands` under [`cnv_html_report`](/softwares/#configuration) has to be `true`, and `cytobands` under [`merge_cnv_json`](/softwares/#configuration_2) should point to a file with cytoband definitions. The format of this file should follow the UCSC cytoband schema ([hg19](https://www.genome.ucsc.edu/cgi-bin/hgTables?db=hg19&hgta_group=map&hgta_track=cytoBand&hgta_table=cytoBand&hgta_doSchema=describe+table+schema), [hg38](https://genome.ucsc.edu/cgi-bin/hgTables?db=hg38&hgta_group=map&hgta_track=cytoBand&hgta_table=cytoBand&hgta_doSchema=describe+table+schema)). Currently, files for both hg19 and hg38 are included in the [config directory of the repo](https://github.com/hydra-genetics/reports/tree/develop/config).
@@ -165,7 +232,8 @@ The report will then include a toggle to apply these colors to the gene annotati
 
 The report header shows the tumor cell content used for the plots and its method, and below it the available
 purity and ploidy estimates: tumor cell content from pathology (`tumor_content` in `samples.tsv`), PureCN and
-ichorCNA, and ploidy from PureCN and ichorCNA. Estimates that are not available are left out, and the line is not
+ichorCNA, ploidy from PureCN and ichorCNA, and the sex predicted by PureCN (the `Sex` column of
+`cnv_sv/purecn/{sample}_{type}.csv`). Estimates that are not available are left out, and the line is not
 shown when none of them is available. The ichorCNA values are read from the
 file given by `ichorcna_file` in the config (default: ichorCNA's `params.txt` from the cnv_sv module); when
 `ichorcna_file` is set, that file is also an input to the report rules.

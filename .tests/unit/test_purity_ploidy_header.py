@@ -51,6 +51,11 @@ def test_cnv_header_shows_all_estimates(tmp_path):
     assert lines[1] == "TC pathology: 0.45 | TC PureCN: 0.39 | TC ichorCNA: 0.46 | Ploidy PureCN: 4.44 | Ploidy ichorCNA: 2.51"
 
 
+def test_cnv_header_shows_purecn_sex(tmp_path):
+    lines = cnv_header(tmp_path, dict(PURITY_PLOIDY, sex_purecn="F"))
+    assert lines[1].endswith("| Ploidy ichorCNA: 2.51 | Sex PureCN: F")
+
+
 def test_cnv_header_without_pathology_and_ichorcna(tmp_path):
     lines = cnv_header(tmp_path, dict(tc_pathology=None, tc_purecn="0.39", tc_ichorcna=None,
                                       ploidy_purecn=4.4389, ploidy_ichorcna=None))

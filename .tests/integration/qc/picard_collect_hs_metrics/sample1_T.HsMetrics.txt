@@ -1,0 +1,10 @@
+## htsjdk.samtools.metrics.StringHeader
+# CollectHsMetrics BAIT_INTERVALS=[design.interval_list]
+
+## METRICS CLASS	picard.analysis.directed.HsMetrics
+BAIT_SET	BAIT_TERRITORY	MEAN_TARGET_COVERAGE	MEDIAN_TARGET_COVERAGE	PCT_TARGET_BASES_100X
+GMS560	1950000	812.4	786	0.97
+
+## HISTOGRAM	java.lang.Integer
+coverage_or_base_quality	high_quality_coverage_count
+0	120

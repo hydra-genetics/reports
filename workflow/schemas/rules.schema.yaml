@@ -111,6 +111,13 @@ properties:
             description: >
               Path to a text file containing the tumor cell content estimated by
               the method `tc_method`.
+          summary_files:
+            type: array
+            description: >
+              Files the summary box values are read from, as listed in the file
+              set by `summary_config` under `cnv_html_report`.
+            items:
+              type: string
 
       output:
         type: object
