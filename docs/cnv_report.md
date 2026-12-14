@@ -181,6 +181,11 @@ the chromosome view starts right under the header text.
 Each value has a checkbox that decides whether it is included when the report is printed. Unchecked values are greyed
 out in the report, and a section, or the whole box, is left out of the printout when none of its values are included.
 
+Setting `summary_config` is not enough if a pipeline replaces the inputs or params of `cnv_html_report` with
+`use rule ... with:`. The override must then keep `summary_files=reports.get_cnv_report_summary_files` among the inputs
+and `summary=reports.cnv_report_summary` among the params, or the box is left out (see
+[Customising the template](#customising-the-template)).
+
 ### Cytobands
 
 Cytobands can be represented in the chromosome plot. For these to be included, `cytobands` under [`cnv_html_report`](/softwares/#configuration) has to be `true`, and `cytobands` under [`merge_cnv_json`](/softwares/#configuration_2) should point to a file with cytoband definitions. The format of this file should follow the UCSC cytoband schema ([hg19](https://www.genome.ucsc.edu/cgi-bin/hgTables?db=hg19&hgta_group=map&hgta_track=cytoBand&hgta_table=cytoBand&hgta_doSchema=describe+table+schema), [hg38](https://genome.ucsc.edu/cgi-bin/hgTables?db=hg38&hgta_group=map&hgta_track=cytoBand&hgta_table=cytoBand&hgta_doSchema=describe+table+schema)). Currently, files for both hg19 and hg38 are included in the [config directory of the repo](https://github.com/hydra-genetics/reports/tree/develop/config).
@@ -350,6 +355,9 @@ use rule cnv_html_report from reports as reports_cnv_html_report with:
         tc_file=reports.get_tc_file,
         ploidy_file=reports.get_ploidy_file,
         ichorcna_file=reports.get_ichorcna_file,
+        summary_files=reports.get_cnv_report_summary_files,
 ```
+
+If the params are redefined as well, keep `summary=reports.cnv_report_summary` among them.
 
 The only template file that is strictly required is the html file `html_template`. Both `css_files` and `js_files` can be left out if you so wish, but the functionality will be severly limited without any javascript.

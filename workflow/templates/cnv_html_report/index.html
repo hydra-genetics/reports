@@ -285,17 +285,17 @@
                   <tbody class="summary-section">
                     {% if section.name %}
                     <tr class="summary-heading">
-                      <th colspan="4">{{ section.name }}</th>
+                      <th colspan="4">{{ section.name | e }}</th>
                     </tr>
                     {% endif %}
                     {% for item in section.entries %}
                     <tr class="summary-item">
-                      <th>{{ item.name }}</th>
-                      <td>{{ item.value }}</td>
-                      <td>{{ item.class_label if item.class_label is not none }}</td>
+                      <th>{{ item.name | e }}</th>
+                      <td>{{ item.value | e }}</td>
+                      <td>{{ item.class_label | e if item.class_label is not none }}</td>
                       <td class="no-print">
                         <input type="checkbox" class="summary-print-toggle" checked
-                          title="Include in printout" aria-label="Include {{ item.name }} in printout" />
+                          title="Include in printout" aria-label="Include {{ item.name | e }} in printout" />
                       </td>
                     </tr>
                     {% endfor %}
