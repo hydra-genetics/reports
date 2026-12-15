@@ -1,5 +1,81 @@
 # Changelog
 
+## [2.5.1](https://github.com/hydra-genetics/reports/compare/v2.5.0...v2.5.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* filter somatic variants on highlighted annotation genes instead … ([b3b5244](https://github.com/hydra-genetics/reports/commit/b3b524445ca821d4e14d7a6518259dabd41569e9))
+* filter somatic variants on highlighted annotation genes instead of cancer gene list ([1da0e50](https://github.com/hydra-genetics/reports/commit/1da0e5037387fc58475684af6ef520e814295a0b))
+
+## [2.5.0](https://github.com/hydra-genetics/reports/compare/v2.4.4...v2.5.0) (2026-11-27)
+
+
+### Features
+
+* show somatic variants in the cnv html report chromosome view ([#218](https://github.com/hydra-genetics/reports/issues/218)) ([7ed3e82](https://github.com/hydra-genetics/reports/commit/7ed3e82eedbb325aa01654451c86cf04409e6853))
+
+## [2.4.4](https://github.com/hydra-genetics/reports/compare/v2.4.3...v2.4.4) (2026-11-09)
+
+
+### Bug Fixes
+
+* mark html report templates as ancient to avoid reruns from template mtimes ([#215](https://github.com/hydra-genetics/reports/issues/215)) ([7a483b7](https://github.com/hydra-genetics/reports/commit/7a483b7746c21f6756fb9f22fee2c0644c10f634))
+
+## [2.4.3](https://github.com/hydra-genetics/reports/compare/v2.4.2...v2.4.3) (2026-10-28)
+
+
+### Bug Fixes
+
+* show the live CNV type and adjusted CN in the table hover ([64bfe0e](https://github.com/hydra-genetics/reports/commit/64bfe0e4eec3c201503e6d6b494db71b70c49da9))
+* show the live CNV type and adjusted CN in the table hover ([6f1ef4e](https://github.com/hydra-genetics/reports/commit/6f1ef4e41cadd17d3996f6d14ad3630bb195d697))
+
+## [2.4.2](https://github.com/hydra-genetics/reports/compare/v2.4.1...v2.4.2) (2026-10-27)
+
+
+### Bug Fixes
+
+* show all genes when the CNV table filter is off and keep genes rescued by another caller ([#209](https://github.com/hydra-genetics/reports/issues/209)) ([8a1bb56](https://github.com/hydra-genetics/reports/commit/8a1bb56ac6cce9d94c387d836ead889b5d932b31))
+
+## [2.4.1](https://github.com/hydra-genetics/reports/compare/v2.4.0...v2.4.1) (2026-10-21)
+
+
+### Bug Fixes
+
+* filter the entire row and not just the gene name ([#206](https://github.com/hydra-genetics/reports/issues/206)) ([c15b216](https://github.com/hydra-genetics/reports/commit/c15b216c235d58d1d9319c4ff091fad9f7f5ea73))
+* filter the entire row and not just the gene name ([#206](https://github.com/hydra-genetics/reports/issues/206)) ([ec78808](https://github.com/hydra-genetics/reports/commit/ec788088081320ee3dfc0e439a42aff2d98315f5))
+
+## [2.4.0](https://github.com/hydra-genetics/reports/compare/v2.3.1...v2.4.0) (2026-10-21)
+
+
+### Features
+
+* filter displayed genes by the VCF they were annotated from ([#202](https://github.com/hydra-genetics/reports/issues/202)) ([82e3f42](https://github.com/hydra-genetics/reports/commit/82e3f424c843fcf4ef8dbe9ba991db741cc867a2))
+
+## [2.3.1](https://github.com/hydra-genetics/reports/compare/v2.3.0...v2.3.1) (2026-10-19)
+
+
+### Bug Fixes
+
+* apply the report's tumor cell content to Adjusted CN after a baseline change ([#198](https://github.com/hydra-genetics/reports/issues/198)) ([aba487c](https://github.com/hydra-genetics/reports/commit/aba487cd8e74f43e587c57a055e3928361dec9e8))
+* show ichorCNA tumor content with two decimals in the general report ([#199](https://github.com/hydra-genetics/reports/issues/199)) ([d88840b](https://github.com/hydra-genetics/reports/commit/d88840bcce3e256f48b1513c65d085bc72484962))
+
+## [2.3.0](https://github.com/hydra-genetics/reports/compare/v2.2.5...v2.3.0) (2026-10-13)
+
+
+### Features
+
+* show pathology, PureCN and ichorCNA purity and ploidy in report headers (and handle no TC) ([#195](https://github.com/hydra-genetics/reports/issues/195)) ([248db23](https://github.com/hydra-genetics/reports/commit/248db235d08674081d3d2dfcacc83ad9752f2297))
+* show pathology, PureCN and ichorCNA purity and ploidy in report… ([86ec6b7](https://github.com/hydra-genetics/reports/commit/86ec6b731998f651cb2b16a810aae6e370a6dd37))
+
+## [2.2.5](https://github.com/hydra-genetics/reports/compare/v2.2.4...v2.2.5) (2026-10-09)
+
+
+### Bug Fixes
+
+* Fix report version ([09baddb](https://github.com/hydra-genetics/reports/commit/09baddbd04ce06dc7251dd3a0cca9998fcb631de))
+* show the correct module version in the CNV report footer ([7c1609a](https://github.com/hydra-genetics/reports/commit/7c1609aa36d224f7917f245885c75ba9357874dd))
+
 ## [2.2.4](https://github.com/hydra-genetics/reports/compare/v2.2.3...v2.2.4) (2026-10-09)
 
 
