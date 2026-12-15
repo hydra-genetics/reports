@@ -24,11 +24,13 @@ rule cnv_html_report:
         ploidy_file=get_ploidy_file,
         ichorcna_file=get_ichorcna_file,
         extra_table_files=[t["path"] for t in config.get("cnv_html_report", {}).get("extra_tables", [])],
+        summary_files=get_cnv_report_summary_files,
     output:
         html=temp("reports/cnv_html_report/{sample}_{type}.{tc_method}.cnv_report.html"),
     params:
         include_table=config.get("cnv_html_report", {}).get("show_table", True),
         extra_tables=config.get("cnv_html_report", {}).get("extra_tables", []),
+        summary=cnv_report_summary,
         tc=get_tc,
         ploidy=get_ploidy,
         purity_ploidy=get_purity_ploidy,

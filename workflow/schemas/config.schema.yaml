@@ -116,6 +116,15 @@ properties:
           required:
             - name
             - path
+      summary_config:
+        type: string
+        format: uri-reference
+        description: >
+          Path to a YAML file listing values, such as biomarkers and QC
+          metrics, to show in a summary box above the CNV dataset picker. Each
+          value is read from a per-sample file, which becomes an input of
+          `cnv_html_report`. See `workflow/schemas/cnv_report_summary.schema.yaml`
+          for the format.
       wide_plot_width:
         type: [integer, boolean]
         oneOf:
