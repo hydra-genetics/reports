@@ -11,6 +11,7 @@ reference:
 
 cnv_html_report:
   wide_plot_width: 2000
+  summary_config: config/cnv_report_summary.yaml
   default_show_somatic_variants: true
   cytobands: true
   show_table: true

@@ -728,3 +728,15 @@ updateRoundSegmentsEnablement();
     node.dispatchEvent(new Event("change"));
   }
 });
+
+// Summary values whose checkbox is unchecked are left out of printouts, as are
+// sections, and the whole box, with nothing left to print.
+d3.selectAll(".summary-print-toggle").on("change", function () {
+  d3.select(this.closest(".summary-item")).classed("print-excluded", !this.checked);
+  d3.selectAll("#sample-summary .summary-section").each(function () {
+    const nothingToPrint = this.querySelector(".summary-item:not(.print-excluded)") === null;
+    d3.select(this).classed("print-excluded", nothingToPrint);
+  });
+  const box = d3.select("#sample-summary");
+  box.classed("print-excluded", box.select(".summary-section:not(.print-excluded)").empty());
+});
