@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.0](https://github.com/hydra-genetics/reports/compare/v2.5.1...v2.6.0) (2026-12-15)
+
+
+### Features
+
+* add sample summary box and purecn sex to the cnv html report ([#224](https://github.com/hydra-genetics/reports/issues/224)) ([5f1b915](https://github.com/hydra-genetics/reports/commit/5f1b9154696246567ed51dd305dc3e6bf14050e6))
+
 ## [2.5.1](https://github.com/hydra-genetics/reports/compare/v2.5.0...v2.5.1) (2026-12-02)
 
 
