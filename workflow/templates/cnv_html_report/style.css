@@ -216,6 +216,7 @@ h1, h2 {
     grid-template-columns: minmax(0, 1fr) minmax(390px, 1.6fr) minmax(0, 1fr);
     column-gap: 1.5rem;
     align-items: start;
+    align-content: start;
   }
 
   .app-container:not(.full-width-plots) .report-header,
@@ -271,6 +272,7 @@ h1, h2 {
     grid-template-columns: minmax(0, 17rem) minmax(390px, 27rem) minmax(0, 17rem) minmax(0, 1fr);
     column-gap: 1.5rem;
     align-items: start;
+    align-content: start;
   }
 
   .full-width-plots .report-header,
