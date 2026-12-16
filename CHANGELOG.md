@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.1](https://github.com/hydra-genetics/reports/compare/v2.6.0...v2.6.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* keep the cnv report plots at the top when the results table is tall ([#227](https://github.com/hydra-genetics/reports/issues/227)) ([2fd666d](https://github.com/hydra-genetics/reports/commit/2fd666de74dadd86bee11b1b93a20928cc5bda66))
+
 ## [2.6.0](https://github.com/hydra-genetics/reports/compare/v2.5.1...v2.6.0) (2026-12-15)
 
 
